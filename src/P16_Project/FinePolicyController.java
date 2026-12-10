@@ -9,7 +9,6 @@ public class FinePolicyController {
     this.reductionRatio = reductionRatio;
   }
 
-
   public FinePolicy getPolicy(User member, long daysLate) {
     return switch (member.getType()) {
       case MEMBER -> new WeeklyFinePolicy(
@@ -25,5 +24,4 @@ public class FinePolicyController {
       );
     };
   }
-
 }

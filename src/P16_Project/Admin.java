@@ -38,13 +38,11 @@ public class Admin extends User {
       System.out.println(">> Buku dengan ID " + bookId + " tidak ditemukan.");
       return;
     }
-
     Member member = library.findMemberById(memberId);
     if (member == null) {
       System.out.println(">> Member dengan ID " + memberId + " tidak ditemukan.");
       return;
     }
-
     if (!book.isAvailable()) {
       System.out.println(">> Buku '" + book.getTitle() + "' sedang dipinjam.");
       return;
@@ -54,8 +52,7 @@ public class Admin extends User {
     Loan loan = new Loan(loanId, book, this, member, borrowDate, library.getFinePolicyController());
     library.saveLoan(loan);
 
-    System.out.println(">> Buku '" + book.getTitle() + "' berhasil dipinjam oleh "
-      + member.getName() + ".");
+    System.out.println(">> Buku '" + book.getTitle() + "' berhasil dipinjam oleh " + member.getName() + ".");
   }
 
   public void returnBook(int bookId) {

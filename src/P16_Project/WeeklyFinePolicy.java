@@ -1,4 +1,3 @@
-
 package P16_Project;
 
 public class WeeklyFinePolicy implements FinePolicy {

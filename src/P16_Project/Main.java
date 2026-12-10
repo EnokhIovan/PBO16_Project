@@ -1,7 +1,5 @@
-
 package P16_Project;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 
@@ -26,7 +24,9 @@ public class Main {
 
   public Main() {
 //    library = new Library(new FinePolicyController(3000, 20));
-    library = new TestLibrary(new FinePolicyController(3000, 20));
+    library = new TestLibrary(new FinePolicyController(5000, 40));
+    library.getMembers().add(
+      100, new Member(101, "Hardiyanto"));
     admin = library.getAdmin();
   }
 

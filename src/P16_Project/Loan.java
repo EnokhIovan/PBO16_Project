@@ -17,7 +17,8 @@ public class Loan {
   private int fine;
   private FinePolicyController finePolicyController;
 
-  Loan(int id, Book book, Admin admin, Member member, LocalDate borrowDate, FinePolicyController finePolicyController) {
+  Loan(int id, Book book, Admin admin, Member member,
+       LocalDate borrowDate, FinePolicyController finePolicyController) {
     this.id = id;
     this.book = book;
     this.admin = admin;
@@ -36,9 +37,7 @@ public class Loan {
   }
   // Menerima custom date
   void returnBook(LocalDate returnDate) {
-    if (isReturned) {
-      return;
-    }
+    if (isReturned) {return;}
 
     long daysLate = ChronoUnit.DAYS.between(dueDate, returnDate);
     this.isReturned = true;

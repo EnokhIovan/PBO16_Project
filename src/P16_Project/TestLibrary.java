@@ -45,6 +45,7 @@ public class TestLibrary extends Library {
 
     // 1. Belum jatuh tempo (masih aktif)
     admin.addLoan(1, 1, today.minusDays(3));
+    admin.returnBook(1);
 
     // 2. Dikembalikan tepat pada tanggal jatuh tempo
     admin.addLoan(2, 1, today.minusDays(7));

@@ -11,7 +11,6 @@ public abstract class User {
   protected User(int id, String name, UserType type) {
     this(id, name, type, LocalDate.now());
   }
-
   protected User(int id, String name, UserType type, LocalDate joinDate) {
     this.id = id;
     this.name = name;
