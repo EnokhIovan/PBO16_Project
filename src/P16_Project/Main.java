@@ -65,9 +65,7 @@ public class Main {
       admin.addBook(title, author, category);
 
       System.out.print(">> Ingin membuat lagi [y/t]?");
-      if(input.nextLine().equalsIgnoreCase("y")){
-        continue;
-      } else {break;}
+      if(!input.nextLine().equalsIgnoreCase("y")){break;}
     }
   }
   private void addLoan() {
@@ -80,9 +78,7 @@ public class Main {
       admin.addLoan(bookId, memberID);
 
       System.out.print(">> Ingin membuat lagi [y/t]?");
-      if(input.nextLine().equalsIgnoreCase("y")){
-        continue;
-      } else {break;}
+      if(!input.nextLine().equalsIgnoreCase("y")){break;}
     }
   }
   private void showMembers() {
