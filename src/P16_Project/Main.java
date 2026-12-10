@@ -11,10 +11,12 @@ public class Main {
   private final Admin admin;
   private record MenuItem(String label, Runnable action) {}
   private final List<MenuItem> menus = List.of(
-    new MenuItem("Daftar Anggota", this::showMembers),
     new MenuItem("Tambah Anggota", this::addMember),
-    new MenuItem("Daftar Buku", this::showBooks),
     new MenuItem("Tambah Buku", this::addBook),
+    new MenuItem("Tambah Peminjaman", this::addLoan),
+    new MenuItem("Lihat Anggota", this::showMembers),
+    new MenuItem("Lihat Buku", this::showBooks),
+    new MenuItem("Lihat Peminjaman", this::showLoans),
     new MenuItem("Keluar", () -> {
       System.out.println(">> Aplikasi ditutup, terima kasih! <<");
       System.exit(1);
@@ -45,21 +47,12 @@ public class Main {
     }
   }
 
-  private void showMembers() {
-    library.displayMembers();
-  }
-
   private void addMember() {
     System.out.println("\n=== Tambah Anggota ===");
     System.out.print("Nama\t: ");
     admin.addMember(input.nextLine());
     System.out.println();
   }
-
-  private void showBooks() {
-    library.displayBooks();
-  }
-
   private void addBook() {
     System.out.println("\n=== Tambah Buku ===");
     while(true){
@@ -76,6 +69,30 @@ public class Main {
         continue;
       } else {break;}
     }
+  }
+  private void addLoan() {
+    System.out.println("\n=== Tambah Peminjaman ===");
+    while(true){
+      System.out.print("ID Buku\t\t: ");
+      int bookId = input.nextInt();
+      System.out.print("ID Anggota\t: ");
+      int memberID = input.nextInt();
+      admin.addLoan(bookId, memberID);
+
+      System.out.print(">> Ingin membuat lagi [y/t]?");
+      if(input.nextLine().equalsIgnoreCase("y")){
+        continue;
+      } else {break;}
+    }
+  }
+  private void showMembers() {
+    library.displayMembers();
+  }
+  private void showBooks() {
+    library.displayBooks();
+  }
+  private void showLoans() {
+    library.displayLoans();
   }
 
   public static void main(String[] args) {
