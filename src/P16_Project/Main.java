@@ -14,6 +14,7 @@ public class Main {
     new MenuItem("Tambah Anggota", this::addMember),
     new MenuItem("Tambah Buku", this::addBook),
     new MenuItem("Tambah Peminjaman", this::addLoan),
+    new MenuItem("Kembalikan Buku", this::returnBook),
     new MenuItem("Lihat Anggota", this::showMembers),
     new MenuItem("Lihat Buku", this::showBooks),
     new MenuItem("Lihat Peminjaman", this::showLoans),
@@ -76,11 +77,18 @@ public class Main {
       int bookId = input.nextInt();
       System.out.print("ID Anggota\t: ");
       int memberID = input.nextInt();
+      input.nextLine();
       admin.addLoan(bookId, memberID);
 
       System.out.print(">> Ingin membuat lagi [y/t]?");
       if(!input.nextLine().equalsIgnoreCase("y")){break;}
     }
+  }
+  private void returnBook() {
+    System.out.println("\n=== Pengembalian Buku ===");
+    System.out.print("ID Buku\t\t: ");
+    admin.returnBook(input.nextInt());
+    System.out.println();
   }
   private void showMembers() {
     library.displayMembers();
