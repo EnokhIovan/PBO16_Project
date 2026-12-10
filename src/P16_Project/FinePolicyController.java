@@ -20,6 +20,7 @@ public class FinePolicyController {
       }
 
       case OLD_MEMBER -> new FlatFinePolicy(this.fine, daysLate);
+      case ADMIN -> throw new IllegalArgumentException("Admin tidak memiliki kebijakan denda.");
     };
   }
 }
