@@ -6,15 +6,16 @@ import java.time.temporal.ChronoUnit;
 public class ProgressiveFinePolicy implements FinePolicy {
   private final int initialFine;
   private final double reductionRatio;
+  private long daysLate;
 
-  public ProgressiveFinePolicy(int initialFine, double reductionRatio) {
+  public ProgressiveFinePolicy(int initialFine, double reductionRatio, long daysLate) {
     this.initialFine = initialFine;
-    this.reductionRatio = reductionRatio;
+    this.reductionRatio = 1.0 - (reductionRatio % 100) / 100.0;
+    this.daysLate = daysLate;
   }
 
   @Override
-  public int calculateFine(LocalDate dueDate, LocalDate returnDate) {
-    long daysLate = ChronoUnit.DAYS.between(dueDate, returnDate);
+  public int calculateFine() {
 
     if (daysLate <= 7) {
       return 0;

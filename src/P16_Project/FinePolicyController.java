@@ -1,17 +1,25 @@
 package P16_Project;
 
 public class FinePolicyController {
-  public FinePolicy getPolicy(User member, int fine, double reductionRatio, long daysLate) {
+  private int fine;
+  private double reductionRatio;
+
+  public FinePolicyController(int fine, double reductionRatio){
+    this.fine = fine;
+    this.reductionRatio = reductionRatio;
+  }
+
+  public FinePolicy getPolicy(User member, long daysLate) {
     return switch (member.getType()) {
       case MEMBER -> {
         if (daysLate > 7) {
-          yield new ProgressiveFinePolicy(fine, reductionRatio);
+          yield new ProgressiveFinePolicy(this.fine, this.reductionRatio, daysLate);
         }
 
-        yield new DailyFinePolicy(fine);
+        yield new DailyFinePolicy(this.fine, daysLate);
       }
 
-      case OLD_MEMBER -> new FlatFinePolicy(fine);
+      case OLD_MEMBER -> new FlatFinePolicy(this.fine, daysLate);
     };
   }
 }

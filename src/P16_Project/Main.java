@@ -24,7 +24,7 @@ public class Main {
   );
 
   public Main() {
-    library = new Library(new DailyFinePolicy(3000));
+    library = new Library(new FinePolicyController(3000));
     admin = library.getAdmin();
   }
 

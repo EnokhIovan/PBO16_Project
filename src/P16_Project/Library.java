@@ -9,21 +9,21 @@ public class Library {
   private ArrayList<Book> books;
   private ArrayList<Member> members;
   private ArrayList<Loan> loans;
-  private FinePolicy finePolicy;
+  private FinePolicyController finePolicyController;
 
-  public Library(FinePolicy finePolicy) {
+  public Library(FinePolicyController finePolicyController) {
     this.books = new ArrayList<>();
     this.members = new ArrayList<>();
     this.loans = new ArrayList<>();
-    this.finePolicy = finePolicy;
+    this.finePolicyController = finePolicyController;
     this.admin = new Admin(1, "AdminAlfa", this);
   }
 
   public Admin getAdmin(){
     return this.admin;
   }
-  public FinePolicy getFinePolicy() {
-    return finePolicy;
+  public FinePolicyController getFinePolicyController() {
+    return finePolicyController;
   }
   public List<Book> getBooks() {
     return Collections.unmodifiableList(books);

@@ -48,7 +48,7 @@ public class Admin extends User {
     }
 
     int loanId = library.getLoans().size() + 1;
-    Loan loan = new Loan(loanId, book, this, member, borrowDate);
+    Loan loan = new Loan(loanId, book, this, member, borrowDate, library.getFinePolicyController());
     library.saveLoan(loan);
 
     System.out.println("Buku '" + book.getTitle() + "' berhasil dipinjam oleh "
@@ -68,7 +68,7 @@ public class Admin extends User {
       return;
     }
 
-    loan.returnBook(library.getFinePolicy());
+    loan.returnBook();
     String message = "Buku '" + book.getTitle() + "' berhasil dikembalikan oleh "
       + loan.getMember().getName() + ".";
     if (loan.getFine() > 0) {

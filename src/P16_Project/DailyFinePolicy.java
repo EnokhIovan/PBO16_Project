@@ -5,15 +5,15 @@ import java.time.temporal.ChronoUnit;
 
 public class DailyFinePolicy implements FinePolicy {
   private final int dailyFine;
+  private long daysLate;
 
-  public DailyFinePolicy(int dailyFine) {
+  public DailyFinePolicy(int dailyFine, long daysLate) {
     this.dailyFine = dailyFine;
+    this.daysLate = daysLate;
   }
 
   @Override
-  public int calculateFine(LocalDate dueDate, LocalDate returnDate) {
-    long daysLate = ChronoUnit.DAYS.between(dueDate, returnDate);
-
+  public int calculateFine() {
     if (daysLate <= 0) {
       return 0;
     }

@@ -4,13 +4,15 @@ import java.time.LocalDate;
 
 public class FlatFinePolicy implements FinePolicy {
   private final int flatFine;
+  private long daysLate;
 
-  public FlatFinePolicy(int flatFine) {
+  public FlatFinePolicy(int flatFine, long daysLate) {
     this.flatFine = flatFine;
+    this.daysLate = daysLate;
   }
 
   @Override
-  public int calculateFine(LocalDate dueDate, LocalDate returnDate) {
-    return returnDate.isAfter(dueDate) ? flatFine : 0;
+  public int calculateFine() {
+    return (daysLate > 0) ? flatFine : 0;
   }
 }

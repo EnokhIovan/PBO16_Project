@@ -1,6 +1,7 @@
 package P16_Project;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 public class Loan {
   static final int LOAN_DURATION_DAYS = 7;
@@ -14,8 +15,9 @@ public class Loan {
   private LocalDate returnDate;
   private boolean isReturned;
   private int fine;
+  private FinePolicyController finePolicyController;
 
-  Loan(int id, Book book, Admin admin, Member member, LocalDate borrowDate) {
+  Loan(int id, Book book, Admin admin, Member member, LocalDate borrowDate, FinePolicyController finePolicyController) {
     this.id = id;
     this.book = book;
     this.admin = admin;
@@ -24,21 +26,24 @@ public class Loan {
     this.dueDate = borrowDate.plusDays(LOAN_DURATION_DAYS);
     this.returnDate = null;
     this.isReturned = false;
-    this.fine = 0;
+    this.finePolicyController = finePolicyController;
     this.book.markBorrowed();
   }
 
-  // Menerima custom date
-  void returnBook(FinePolicy finePolicy) {
-    returnBook(finePolicy, LocalDate.now());
+  // Tidak Menerima custom date
+  void returnBook() {
+    returnBook(LocalDate.now());
   }
-  // Tidak menerima custom date
-  void returnBook(FinePolicy finePolicy, LocalDate returnDate) {
-    if (isReturned) {return;}
+  // Menerima custom date
+  void returnBook(LocalDate returnDate) {
+    if (isReturned) {
+      return;
+    }
 
+    long daysLate = ChronoUnit.DAYS.between(dueDate, returnDate);
     this.isReturned = true;
     this.returnDate = returnDate;
-    this.fine = finePolicy.calculateFine(dueDate, returnDate);
+    this.fine = finePolicyController.getPolicy(member, daysLate).calculateFine();
     this.book.markReturned();
   }
   public Book getBook() {
