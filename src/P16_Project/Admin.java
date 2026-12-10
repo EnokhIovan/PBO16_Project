@@ -10,14 +10,14 @@ public class Admin extends User {
     this.library = library;
   }
 
-  public Book addBook(String title, String author) {
+  public Book addBook(String title, String author, String category) {
     int bookId = library.getBooks().size() + 1;
-    Book book = new Book(bookId, title, author);
+    Book book = new Book(bookId, title, author, category);
     library.saveBook(book);
     return book;
   }
 
-  public Member addMember(String name, String phoneNumber) {
+  public Member addMember(String name) {
     int memberId = library.getMembers().size() + 1;
     Member member = new Member(memberId, name);
     library.saveMember(member);
