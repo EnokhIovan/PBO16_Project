@@ -6,7 +6,7 @@ public class Admin extends User {
   private Library library;
 
   public Admin(int id, String name, Library library) {
-    super(id, name, "admin");
+    super(id, name, UserType.ADMIN);
     this.library = library;
   }
 
