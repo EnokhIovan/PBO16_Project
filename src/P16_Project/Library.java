@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class Library {
+  private Admin admin;
   private ArrayList<Book> books;
   private ArrayList<Member> members;
   private ArrayList<Loan> loans;
@@ -15,8 +16,12 @@ public class Library {
     this.members = new ArrayList<>();
     this.loans = new ArrayList<>();
     this.finePolicy = finePolicy;
+    this.admin = new Admin(1, "AdminAlfa", this);
   }
 
+  public Admin getAdmin(){
+    return this.admin;
+  }
   public FinePolicy getFinePolicy() {
     return finePolicy;
   }
@@ -77,7 +82,7 @@ public class Library {
     System.out.println("-=-=- Daftar Member -=-=-");
     if (members.isEmpty()) {System.out.println("(belum ada member)");}
     for (Member member : members) {
-      member.memberDisplay();
+      member.displayInformation();
       System.out.println();
     }
     System.out.println("-=-=-=-=-=-=-=-=-=-=-=-=-=-");
