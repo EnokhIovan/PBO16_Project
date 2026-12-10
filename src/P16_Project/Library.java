@@ -91,6 +91,7 @@ public class Library {
     if (loans.isEmpty()) {System.out.println("(belum ada peminjaman)");}
     for (Loan loan : loans) {
       loan.displayLoan();
+      System.out.println();
     }
     System.out.println("-=-=-=-=-=-=-=-=-=-=-=-=-=-");
   }

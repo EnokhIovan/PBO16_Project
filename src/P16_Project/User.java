@@ -29,14 +29,14 @@ public abstract class User {
     return getType().getLabelIDN();
   }
   public UserType getType(){
-    if(type == UserType.MEMBER &&LocalDate.now().isBefore(joinDate.plusYears(1))){
+    if(type == UserType.MEMBER && LocalDate.now().isAfter(joinDate.plusYears(1))){
       return UserType.OLD_MEMBER;
     }
     return type;
   }
   public void displayInformation(){
     System.out.printf(
-      "(ID: %d)%4s%s%n",
-      getId(),"",getName());
+      "(ID: %d)%4s%s | %s%n",
+      getId(),"",getName(),getType(true));
   }
 }
