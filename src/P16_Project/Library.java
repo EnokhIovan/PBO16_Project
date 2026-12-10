@@ -73,7 +73,6 @@ public class Library {
     if (books.isEmpty()) {System.out.println("(belum ada buku)");}
     for (Book book : books) {
       book.bookDisplay();
-      System.out.println();
     }
     System.out.println("-=-=-=-=-=-=-=-=-=-=-=-=-=-");
   }
@@ -83,7 +82,6 @@ public class Library {
     if (members.isEmpty()) {System.out.println("(belum ada member)");}
     for (Member member : members) {
       member.displayInformation();
-      System.out.println();
     }
     System.out.println("-=-=-=-=-=-=-=-=-=-=-=-=-=-");
   }
@@ -93,7 +91,6 @@ public class Library {
     if (loans.isEmpty()) {System.out.println("(belum ada peminjaman)");}
     for (Loan loan : loans) {
       loan.displayLoan();
-      System.out.println();
     }
     System.out.println("-=-=-=-=-=-=-=-=-=-=-=-=-=-");
   }

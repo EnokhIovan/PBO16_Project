@@ -22,7 +22,7 @@ public abstract class User {
   }
   public void displayInformation(){
     System.out.printf(
-      "ID\t\t : %d%nNama\t : %s%n",
-      getId(), getName());
+      "(ID: %d)%4s%s%n",
+      getId(),"",getName());
   }
 }

@@ -32,7 +32,7 @@ public class Book {
   }
   public void bookDisplay() {
     System.out.printf(
-      "ID\t\t : %d%nJudul\t : %s%nPenulis\t : %s%nTersedia : %s%n",
-      id, title, author, (isAvailable ? "Ya" : "Tidak"));
+      "(ID: %d)%3s%s | Pnls: %s | Ktgr: %s | %s%n",
+      id,"",title, author, category, (isAvailable ? "Tersedia" : "Tidak Tersedia"));
   }
 }
