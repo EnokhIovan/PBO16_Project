@@ -9,18 +9,21 @@ public class FinePolicyController {
     this.reductionRatio = reductionRatio;
   }
 
+
   public FinePolicy getPolicy(User member, long daysLate) {
     return switch (member.getType()) {
-      case MEMBER -> {
-        if (daysLate > 7) {
-          yield new ProgressiveFinePolicy(this.fine, this.reductionRatio, daysLate);
-        }
-
-        yield new DailyFinePolicy(this.fine, daysLate);
-      }
+      case MEMBER -> new WeeklyFinePolicy(
+        this.fine,
+        this.reductionRatio,
+        daysLate
+      );
 
       case OLD_MEMBER -> new FlatFinePolicy(this.fine, daysLate);
-      case ADMIN -> throw new IllegalArgumentException("Admin tidak memiliki kebijakan denda.");
+
+      default -> throw new IllegalArgumentException(
+        "Admin tidak memiliki kebijakan denda."
+      );
     };
   }
+
 }

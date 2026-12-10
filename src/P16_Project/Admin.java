@@ -57,7 +57,7 @@ public class Admin extends User {
     System.out.println(">> Buku '" + book.getTitle() + "' berhasil dipinjam oleh "
       + member.getName() + ".");
   }
-  
+
   public void returnBook(int bookId) {
     Book book = library.findBookById(bookId);
     if (book == null) {
